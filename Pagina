@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malware & Ethical Hacking - Vice Edition</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        .reveal {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0b0e14; 
+            background-image: radial-gradient(circle at center, #1a1025 0%, #0b0e14 100%);
+        }
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        
+        /* Colores Neón */
+        .pink-neon {
+            color: #ff007f !important;
+            text-shadow: 0 0 10px rgba(255,0,127,0.7), 0 0 20px rgba(255,0,127,0.5), 0 0 40px rgba(255,0,127,0.3);
+        }
+        .blue-neon {
+            color: #00f0ff !important;
+            text-shadow: 0 0 10px rgba(0,240,255,0.7), 0 0 20px rgba(0,240,255,0.5), 0 0 40px rgba(0,240,255,0.3);
+        }
+        .text-white { color: #ffffff !important; }
+        
+        /* Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; align-items: stretch; }
+        .flex-center { display: flex; align-items: center; justify-content: center; gap: 20px; text-align: left; }
+        
+        /* Cajas de contenido visuales */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(4px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            box-sizing: border-box;
+        }
+        .glass-card.pink-border { border-color: rgba(255, 0, 127, 0.5); }
+        .glass-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 12px 40px 0 rgba(0, 240, 255, 0.2);
+        }
+        .glass-card.pink-border:hover {
+            box-shadow: 0 12px 40px 0 rgba(255, 0, 127, 0.2);
+        }
+        
+        /* Imágenes */
+        .card-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .hero-img {
+            width: 80%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,240,255,0.4);
+            margin-bottom: 20px;
+        }
+
+        /* Botón Neón PDF */
+        .neon-button {
+            background: transparent;
+            color: #00f0ff;
+            border: 2px solid #00f0ff;
+            padding: 15px 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1em;
+            text-transform: uppercase;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0,240,255,0.4), inset 0 0 10px rgba(0,240,255,0.4);
+            margin-top: 25px;
+        }
+        .neon-button:hover {
+            background: #00f0ff;
+            color: #0b0e14;
+            box-shadow: 0 0 20px rgba(0,240,255,0.8), inset 0 0 20px rgba(0,240,255,0.8);
+            transform: scale(1.05);
+        }
+
+        /* Tipografía de apoyo */
+        .icon-large { font-size: 2em; margin-bottom: 10px; }
+        p { font-size: 0.75em !important; line-height: 1.5 !important; color: #d1d5db; margin: 10px 0; }
+        ul { font-size: 0.7em !important; color: #d1d5db; padding-left: 20px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <section>
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop" alt="Cyber Security" class="hero-img">
+                <h1 class="pink-neon">MALWARE</h1>
+                <h3 class="blue-neon">Análisis y Amenazas Digitales</h3>
+                <p>Desliza para comenzar <i class="fa-solid fa-arrow-right blue-neon"></i></p>
+            </section>
+
+            <section>
+                <h2 class="blue-neon">Definición</h2>
+                <div class="glass-card pink-border flex-center">
+                    <img src="https://web-assets.esetstatic.com/wls/2020/08/virus-malware-cual-es-la-diferencia.jpg" alt="Malware Core" style="width: 40%; border-radius: 10px; box-shadow: 0 0 15px rgba(255,0,127,0.3);">
+                    <div style="width: 60%;">
+                        <i class="fa-solid fa-laptop-medical icon-large blue-neon"></i>
+                        <h3 class="text-white" style="font-size: 1.2em;">Software Malicioso</h3>
+                        <p>El término proviene de "Malicious Software". Es cualquier fragmento de código diseñado intencionalmente para causar daño, alterar el funcionamiento normal, robar datos confidenciales o garantizar acceso ilícito a redes y sistemas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="pink-neon">Características Clave</h2>
+                <div class="grid-3">
+                    <div class="glass-card">
+                        <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=400&auto=format&fit=crop" class="card-img" alt="Stealth">
+                        <h4 class="text-white" style="font-size: 1em;">Sigilo</h4>
+                        <p>Utiliza técnicas de ofuscación y encriptación para evitar ser detectado por antivirus tradicionales.</p>
+                    </div>
+                    <div class="glass-card pink-border">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400&auto=format&fit=crop" class="card-img" alt="Network">
+                        <h4 class="text-white" style="font-size: 1em;">Propagación</h4>
+                        <p>Capacidad de moverse lateralmente en una red para infectar tantos dispositivos como sea posible.</p>
+                    </div>
+                    <div class="glass-card">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=400&auto=format&fit=crop" class="card-img" alt="Payload">
+                        <h4 class="text-white" style="font-size: 1em;">Carga Útil</h4>
+                        <p>Es la acción final: robar credenciales, borrar discos duros o bloquear acceso a la información.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="blue-neon">Ciclo de Vida</h2>
+                <div class="glass-card">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1000&auto=format&fit=crop" class="card-img" style="height: 200px;" alt="Hacker lifecycle">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                        <div style="text-align: center;"><i class="fa-solid fa-envelope-open-text pink-neon icon-large"></i><br><b>Infección</b><br><span style="font-size: 0.5em; color: #aaa;">Vía Phishing/USB</span></div>
+                        <i class="fa-solid fa-arrow-right text-white"></i>
+                        <div style="text-align: center;"><i class="fa-solid fa-microchip blue-neon icon-large"></i><br><b>Ejecución</b><br><span style="font-size: 0.5em; color: #aaa;">Instalación oculta</span></div>
+                        <i class="fa-solid fa-arrow-right text-white"></i>
+                        <div style="text-align: center;"><i class="fa-solid fa-share-nodes pink-neon icon-large"></i><br><b>Propagación</b><br><span style="font-size: 0.5em; color: #aaa;">Escaneo de red</span></div>
+                        <i class="fa-solid fa-arrow-right text-white"></i>
+                        <div style="text-align: center;"><i class="fa-solid fa-skull-crossbones blue-neon icon-large"></i><br><b>Payload</b><br><span style="font-size: 0.5em; color: #aaa;">Ataque final</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <img src="https://www.ambit-iberia.com/hubfs/16.%20Tipos-de-Vulnerabilidades-y-Amenazas-informa%CC%81ticas-1.jpg" class="hero-img" style="max-height: 250px; box-shadow: 0 0 20px rgba(255,0,127,0.4);" alt="Cyber Lock">
+                <h2 class="pink-neon">Clasificación</h2>
+                <h3 class="text-white">Taxonomía de las Amenazas</h3>
+            </section>
+
+            <section>
+                <div class="grid-2">
+                    <div class="glass-card pink-border">
+                        <img src="https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?q=80&w=400&auto=format&fit=crop" class="card-img" alt="Virus">
+                        <h3 class="blue-neon" style="font-size: 1.2em;">Virus</h3>
+                        <p>Infecta archivos ejecutables legítimos (.exe, macros). <b>Clave:</b> Requiere que el usuario lo ejecute accidentalmente para poder activarse y replicarse en la máquina local.</p>
+                    </div>
+                    <div class="glass-card">
+                        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=400&auto=format&fit=crop" class="card-img" alt="Network Cables">
+                        <h3 class="pink-neon" style="font-size: 1.2em;">Gusanos (Worms)</h3>
+                        <p>A diferencia del virus, es independiente. Explota vulnerabilidades de red para replicarse masivamente sin ninguna intervención humana, saturando el ancho de banda.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="grid-2">
+                    <div class="glass-card">
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=400&auto=format&fit=crop" class="card-img" alt="Trojan">
+                        <h3 class="pink-neon" style="font-size: 1.2em;">Troyanos</h3>
+                        <p>Se camuflan como software inofensivo y atractivo (juegos, utilidades). Una vez instalados, abren "puertas traseras" (Backdoors) permitiendo el control remoto del equipo atacado.</p>
+                    </div>
+                    <div class="glass-card pink-border">
+                        <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=400&auto=format&fit=crop" class="card-img" alt="Cryptocurrency">
+                        <h3 class="blue-neon" style="font-size: 1.2em;">Ransomware</h3>
+                        <p>La amenaza moderna más lucrativa. Secuestra la información mediante cifrado militar y extorsiona a la víctima exigiendo un pago (Bitcoin/Monero) a cambio de la llave de descifrado.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="blue-neon">Enfoque del</h2>
+                <h2 class="pink-neon">Ethical Hacker</h2>
+                <div class="glass-card flex-center" style="margin-top: 30px;">
+                    <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=500&auto=format&fit=crop" alt="Ethical Hacker" style="width: 35%; border-radius: 10px;">
+                    <div style="width: 65%;">
+                        <p class="text-white" style="font-size: 1.1em !important; font-weight: bold; border-left: 4px solid #00f0ff; padding-left: 15px; font-style: italic;">"Conocer las armas del enemigo es el primer paso para defender la fortaleza."</p>
+                        <ul style="margin-top: 15px;">
+                            <li><span class="blue-neon fw-bold">Análisis Dinámico:</span> Uso de entornos controlados para ver cómo actúa el malware.</li>
+                            <li><span class="pink-neon fw-bold">Red Teaming:</span> Simulación de ataques avanzados para identificar vulnerabilidades.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="pink-neon">¡Misión Completada!</h2>
+                <div class="glass-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px;">
+                    <i class="fa-solid fa-file-pdf icon-large blue-neon" style="font-size: 4em;"></i>
+                    <h3 class="text-white" style="margin-top: 20px;">Obtener Presentación</h3>
+                    <p style="text-align: center; font-size: 0.9em !important; max-width: 80%;">Haz clic en el botón para generar la vista de impresión. Una vez se recargue la página, presiona <b>Ctrl + P</b> (o <b>Cmd + P</b>) y selecciona el destino <b>"Guardar como PDF"</b> en tu navegador.</p>
+                    
+                    <button class="neon-button" onclick="window.location.search = '?print-pdf';">
+                        <i class="fa-solid fa-download"></i> Descargar en PDF
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,        
+            progress: true,        
+            center: true,          
+            hash: true,            
+            transition: 'slide',   
+            backgroundTransition: 'fade',
+            // Configuración óptima para el PDF
+            pdfSeparateFragments: false,
+            pdfMaxPagesPerSlide: 1
+        });
+    </script>
+</body>
+</html>
